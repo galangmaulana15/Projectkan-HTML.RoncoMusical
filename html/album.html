@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121212" />
+  <title>Album — Ronco Musical</title>
+  <link rel="icon" href="../image/logo.png" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/index.html" class="nav-brand">
+        <span class="material-symbols-outlined">music_note</span>
+        <span>Ronco Musical</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="/index.html" id="navHome">Beranda</a>
+        <a href="/html/album.html" class="active" id="navAlbum">Album</a>
+        <a href="/html/playlist.html" id="navPlaylist">Playlist <span id="playlistBadge" class="nav-badge">0</span></a>
+        <a href="/html/about.html" id="navAbout">About</a>
+      </div>
+      <div class="nav-auth">
+        <button id="langToggle" class="nav-lang-btn">
+          <span class="material-symbols-outlined">language</span>
+          <span id="langLabel">Indonesia</span>
+        </button>
+        <a href="/html/login.html" id="navLogin" class="nav-login-btn">Login</a>
+        <div id="navUser" class="nav-user hidden">
+          <div class="nav-avatar" id="userAvatar">U</div>
+          <span class="nav-greeting" id="userGreeting">Halo, User</span>
+          <button id="logoutBtn" class="nav-logout-btn">
+            <span class="material-symbols-outlined">logout</span>
+          </button>
+        </div>
+      </div>
+      <button class="nav-toggle" id="navToggle">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </nav>
+
+
+  <main>
+    <section class="page-hero album-hero">
+      <div class="page-hero-bg"></div>
+      <div class="page-hero-content">
+        <h1 id="albumTitle">Jelajahi Album</h1>
+        <p id="albumSub">Temukan album favorit dari berbagai genre dan artis</p>
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input type="text" id="searchInput" placeholder="Cari album atau artis..." />
+        </div>
+        <div class="sort-bar">
+          <select id="sortSelect" class="sort-select">
+            <option value="default">Urutkan</option>
+            <option value="title">A-Z</option>
+            <option value="title-desc">Z-A</option>
+            <option value="artist">Artis A-Z</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="album-list">
+      <div id="tempat-musik" class="album-grid"></div>
+      <div class="loading" id="loading"><span id="loadingText">Memuat data album...</span></div>
+    </section>
+  </main>
+
+  <div id="albumModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose"><span class="material-symbols-outlined">close</span></button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer-container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="material-symbols-outlined">music_note</span>
+        <span>Ronco Musical</span>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/gggggglllggg__/" target="_blank"><img src="../image/instagram.jpg" alt="Instagram"></a>
+        <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989&text&type=phone_number&app_absent=0" target="_blank"><img src="../image/wa.jpg" alt="WhatsApp"></a>
+        <a href="https://github.com/galangmaulana15" target="_blank"><img src="../image/github.jpg" alt="GitHub"></a>
+      </div>
+      <div class="footer-info">
+        <span id="footerCopyright">&copy; 2025 Ronco Musical</span>
+        <span id="footerMade">Made with <span class="heart">&hearts;</span> by Galang Ponco Maulana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/toast.js"></script>
+  <script src="../js/style.js"></script>
+  <script src="../js/logout.js"></script>
+  <script src="../js/language.js"></script>
+</body>
+</html>

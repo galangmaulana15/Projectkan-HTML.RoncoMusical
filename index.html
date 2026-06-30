@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121212" />
+  <title>Ronco Musical</title>
+  <link rel="icon" href="/image/logo.png">
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/index.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/index.html" class="nav-brand">
+        <span class="material-symbols-outlined">music_note</span>
+        <span>Ronco Musical</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="/index.html" class="active" id="navHome">Beranda</a>
+        <a href="/html/album.html" id="navAlbum">Album</a>
+        <a href="/html/playlist.html" id="navPlaylist">Playlist <span id="playlistBadge" class="nav-badge">0</span></a>
+        <a href="/html/about.html" id="navAbout">About</a>
+      </div>
+      <div class="nav-auth">
+        <button id="langToggle" class="nav-lang-btn">
+          <span class="material-symbols-outlined">language</span>
+          <span id="langLabel">Indonesia</span>
+        </button>
+        <a href="/html/login.html" id="navLogin" class="nav-login-btn">Login</a>
+        <div id="navUser" class="nav-user hidden">
+          <div class="nav-avatar" id="userAvatar">U</div>
+          <span class="nav-greeting" id="userGreeting">Halo, User</span>
+          <button id="logoutBtn" class="nav-logout-btn">
+            <span class="material-symbols-outlined">logout</span>
+          </button>
+        </div>
+      </div>
+      <button class="nav-toggle" id="navToggle">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-image-layer"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-floats">
+        <div class="hero-float f1"><img src="../image/hero-float1.jpg" alt=""></div>
+        <div class="hero-float f2"><img src="../image/hero-float2.jpg" alt=""></div>
+        <div class="hero-float f3"><img src="../image/hero-float3.jpg" alt=""></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge" id="heroBadge">Music Discovery</div>
+        <h1 id="judul">Temukan Musik Favoritmu</h1>
+        <p id="bwh-judul">Dengarkan jutaan lagu, kapan saja, di mana saja, gratis.</p>
+        <div class="hero-actions">
+          <a href="/html/album.html" class="cta-btn" id="lihat-album">Lihat Album</a>
+          <a href="/html/album.html" class="cta-secondary" id="lihat-favorit">Jelajahi Musik</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="albums-featured">
+      <div class="section-header">
+        <h2 id="featuredTitle">Album Pilihan</h2>
+        <p id="featuredSub">Rekomendasi album buat kamu</p>
+      </div>
+      <div class="album-scroll" id="albumScroll">
+        <div class="album-scroll-inner" id="albumScrollInner"></div>
+      </div>
+    </section>
+
+    <section class="fitur">
+      <div class="section-header">
+        <h2 class="looping" id="pilihRonco">Kenapa Pilih Ronco Musical?</h2>
+        <p id="fiturSub">Klik kartu untuk lihat detailnya, klik lagi untuk tutup</p>
+      </div>
+      <div class="fitur-list">
+        <div class="fitur-card" id="albumCard">
+          <div class="fitur-card-badge">Klik</div>
+          <div class="fitur-icon">
+            <span class="material-symbols-outlined">library_music</span>
+          </div>
+          <h3 id="satuan-album">Koleksi Album</h3>
+          <p id="beragam-genre">Beragam genre dan artis populer</p>
+          <div id="albumContent" class="fitur-content"></div>
+        </div>
+        <div class="fitur-card" id="aksesCard">
+          <div class="fitur-card-badge">Klik</div>
+          <div class="fitur-icon">
+            <span class="material-symbols-outlined">smartphone</span>
+          </div>
+          <h3 id="bisa-diakses">Semua Perangkat</h3>
+          <p id="dukung-semua">Akses di mana saja</p>
+          <div id="aksesContent" class="fitur-content"></div>
+        </div>
+        <div class="fitur-card" id="gratisCard">
+          <div class="fitur-card-badge">Klik</div>
+          <div class="fitur-icon">
+            <span class="material-symbols-outlined">music_note</span>
+          </div>
+          <h3 id="manfaat">Manfaat Musik</h3>
+          <p id="ayoo">Klik untuk lihat manfaatnya</p>
+          <div id="gratisContent" class="fitur-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-music">
+      <div class="about-music-inner">
+        <div class="about-music-image">
+          <img src="../image/hero-side.jpg" alt="Music">
+          <div class="about-music-glow"></div>
+        </div>
+        <div class="about-music-text">
+          <span class="about-music-tag" id="aboutTag">Tentang Ronco</span>
+          <h2 id="aboutTitle">Musik adalah Bahasa Semua Jiwa</h2>
+          <p id="aboutDesc2">Ronco Musical hadir untuk membantu kamu menemukan, menyimpan, dan menikmati album-album favorit dari berbagai genre. Dari pop, rock, jazz, hingga elektronik — semuanya ada di sini.</p>
+          <div class="about-music-stats">
+            <div class="stat">
+              <span class="stat-num" id="statAlbums">0</span>
+              <span class="stat-label" id="statAlbumLabel">Album</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="statArtists">0</span>
+              <span class="stat-label" id="statArtistLabel">Artis</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="statUsers">0</span>
+              <span class="stat-label" id="statUserLabel">Pengguna</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library-section">
+      <a href="/html/playlist.html" class="library-card">
+        <div class="library-icon">
+          <span class="material-symbols-outlined">favorite</span>
+        </div>
+        <div class="library-info">
+          <h3 id="album-disukai">Album Disukai</h3>
+          <p id="lihat-semua-album">Lihat semua album favoritmu</p>
+        </div>
+        <span class="material-symbols-outlined library-arrow">chevron_right</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer-container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="material-symbols-outlined">music_note</span>
+        <span>Ronco Musical</span>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/gggggglllggg__/" target="_blank"><img src="../image/instagram.jpg" alt="Instagram"></a>
+        <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989&text&type=phone_number&app_absent=0" target="_blank"><img src="/image/wa.jpg" alt="WhatsApp"></a>
+        <a href="https://github.com/galangmaulana15" target="_blank"><img src="../image/github.jpg" alt="GitHub"></a>
+      </div>
+      <div class="footer-info">
+        <span id="footerCopyright">&copy; 2025 Ronco Musical</span>
+        <span id="footerMade">Made with <span class="heart">&hearts;</span> by Galang Ponco Maulana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/index.js"></script>
+  <script src="/js/logout.js"></script>
+  <script src="/js/language.js"></script>
+</body>
+</html>

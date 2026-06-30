@@ -1,0 +1,425 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.login-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #121212;
+}
+
+.login-bg {
+  position: absolute;
+  inset: -20px;
+  background: url('../image/bg-register.jpg') center/cover no-repeat;
+  filter: blur(6px) brightness(0.25);
+  animation: loginKenBurns 25s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes loginKenBurns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-15px, 10px); }
+}
+
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.6) 100%);
+  z-index: 1;
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid;
+  opacity: 0;
+  animation: ringExpand 8s ease-out infinite;
+}
+
+.ring-1 {
+  width: 300px;
+  height: 300px;
+  border-color: rgba(255, 0, 157, 0.15);
+  animation-delay: 0s;
+}
+
+.ring-2 {
+  width: 450px;
+  height: 450px;
+  border-color: rgba(6, 193, 219, 0.1);
+  animation-delay: 2s;
+}
+
+.ring-3 {
+  width: 600px;
+  height: 600px;
+  border-color: rgba(255, 0, 157, 0.08);
+  animation-delay: 4s;
+}
+
+.ring-4 {
+  width: 750px;
+  height: 750px;
+  border-color: rgba(6, 193, 219, 0.06);
+  animation-delay: 6s;
+}
+
+@keyframes ringExpand {
+  0% { transform: scale(0.5); opacity: 0; }
+  20% { opacity: 0.5; }
+  80% { opacity: 0.15; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.back-home-btn {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 3;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.back-home-btn .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.back-home-btn:hover {
+  color: #ff009d;
+  transform: translateX(-3px);
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  padding: 44px 36px 36px;
+  background: rgba(30, 30, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  animation: cardFloatIn 0.8s ease 0.2s forwards;
+}
+
+@keyframes cardFloatIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.card-header .logo-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.card-header .music-icon {
+  font-size: 30px;
+  color: #ff009d;
+  animation: heartbeat 2.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255,0,157,0.3)); }
+  14% { transform: scale(1.15); filter: drop-shadow(0 0 10px rgba(255,0,157,0.5)); }
+  28% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255,0,157,0.3)); }
+  42% { transform: scale(1.1); filter: drop-shadow(0 0 8px rgba(255,0,157,0.4)); }
+  70% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255,0,157,0.3)); }
+}
+
+.card-header .logo-text span:last-child {
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff009d, #06c1db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.card-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+}
+
+.input-group {
+  margin-bottom: 18px;
+  position: relative;
+  animation: slideFade 0.5s ease both;
+}
+
+.input-group:nth-child(1) { animation-delay: 0.3s; }
+.input-group:nth-child(2) { animation-delay: 0.4s; }
+
+@keyframes slideFade {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.input-group:focus-within label {
+  color: #ff009d;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 14px 13px 42px;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-group input:hover {
+  border-color: rgba(255,255,255,0.15);
+}
+
+.input-group input:focus {
+  border-color: #ff009d;
+  background: rgba(255,0,157,0.04);
+  box-shadow: 0 0 0 3px rgba(255, 0, 157, 0.1), 0 0 25px rgba(255, 0, 157, 0.04);
+}
+
+.input-group input::placeholder {
+  color: rgba(255,255,255,0.25);
+  transition: color 0.3s ease;
+}
+
+.input-group input:focus::placeholder {
+  color: rgba(255,255,255,0.15);
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  bottom: 13px;
+  font-size: 18px;
+  color: rgba(255,255,255,0.2);
+  transition: color 0.3s ease;
+}
+
+.input-group:focus-within .input-icon {
+  color: #ff009d;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 44px;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.toggle-pw:hover {
+  color: #fff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.toggle-pw:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff009d, #cc007a, #ff009d);
+  background-size: 200% 200%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: slideFade 0.5s ease 0.5s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.btn-login:hover::before {
+  transform: translateX(100%);
+}
+
+.btn-login:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 25px rgba(255, 0, 157, 0.3);
+}
+
+.btn-login:active {
+  transform: scale(0.97);
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  animation: fadeIn 0.6s ease 0.6s both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.register-link a {
+  color: #ff009d;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+}
+
+.register-link a::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #ff009d;
+  transition: width 0.3s ease;
+}
+
+.register-link a:hover::after {
+  width: 100%;
+}
+
+.message {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.message.success {
+  color: #2ecc71;
+}
+
+.message.error {
+  color: #ff4757;
+}
+
+@media (max-width: 768px) {
+  body { overflow-y: auto; }
+
+  .login-wrapper {
+    padding: 20px;
+  }
+
+  .login-card {
+    padding: 32px 24px 28px;
+    backdrop-filter: blur(16px);
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+
+  .back-home-btn {
+    top: 16px;
+    left: 16px;
+  }
+
+  .ring-1 { width: 200px; height: 200px; }
+  .ring-2 { width: 300px; height: 300px; }
+  .ring-3 { width: 400px; height: 400px; }
+  .ring-4 { width: 500px; height: 500px; }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 18px 24px;
+    border-radius: 14px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-header .logo-text span:last-child {
+    font-size: 18px;
+  }
+
+  .ring-1, .ring-2, .ring-3, .ring-4 {
+    display: none;
+  }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daftar - Ronco Musical</title>
+  <link rel="stylesheet" href="../css/register.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+  <div class="register-container">
+    <div class="form-section">
+      <div class="form-wrapper">
+        <a href="/index.html" class="back-home-btn">
+          <span class="material-symbols-outlined">arrow_back</span>
+          Beranda
+        </a>
+        <div class="logo-text">
+          <span class="material-symbols-outlined music-icon">music_note</span>
+          <span>Ronco Musical</span>
+        </div>
+        <h2 class="form-title">Daftar Akun</h2>
+
+        <form id="registerForm">
+          <div class="input-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="nama@email.com" required />
+          </div>
+
+          <div class="input-group">
+            <label for="regName">Nama Lengkap</label>
+            <input type="text" id="regName" placeholder="Nama lengkap" required />
+          </div>
+
+          <div class="input-group">
+            <label>Tanggal Lahir</label>
+            <div class="dob-group">
+              <select id="regDay" required>
+                <option value="">Hari</option>
+              </select>
+              <select id="regMonth" required>
+                <option value="">Bulan</option>
+                <option value="1">Januari</option>
+                <option value="2">Februari</option>
+                <option value="3">Maret</option>
+                <option value="4">April</option>
+                <option value="5">Mei</option>
+                <option value="6">Juni</option>
+                <option value="7">Juli</option>
+                <option value="8">Agustus</option>
+                <option value="9">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Desember</option>
+              </select>
+              <select id="regYear" required>
+                <option value="">Tahun</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="regGender">Jenis Kelamin (opsional)</label>
+            <select id="regGender">
+              <option value="">Pilih</option>
+              <option value="Pria">Pria</option>
+              <option value="Wanita">Wanita</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="regPassword">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="regPassword" placeholder="Min 8 karakter" required />
+              <span class="material-symbols-outlined toggle-pw" id="togglePassword">visibility_off</span>
+            </div>
+            <div class="pw-strength" id="pwStrength"></div>
+          </div>
+
+          <div class="input-group">
+            <label for="regConfirmPassword">Konfirmasi Password</label>
+            <input type="password" id="regConfirmPassword" placeholder="Ulangi password" required />
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="regTerms" required />
+            <label for="regTerms">Saya setuju dengan <a href="#">Syarat & Ketentuan</a></label>
+          </div>
+
+          <button type="submit" class="btn-daftar">Daftar</button>
+        </form>
+
+        <p class="login-link">Sudah punya akun? <a href="/html/login.html">Login</a></p>
+        <p id="registerMsg" class="message"></p>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="side-overlay"></div>
+      <div class="side-particles">
+        <span class="particle p-1"></span>
+        <span class="particle p-2"></span>
+        <span class="particle p-3"></span>
+        <span class="particle p-4"></span>
+        <span class="particle p-5"></span>
+        <span class="particle p-6"></span>
+        <span class="particle p-7"></span>
+        <span class="particle p-8"></span>
+      </div>
+      <div class="side-content">
+        <div class="floating-notes">
+          <span class="note note-1">♩</span>
+          <span class="note note-2">♪</span>
+          <span class="note note-3">♫</span>
+          <span class="note note-4">♬</span>
+          <span class="note note-5">♩</span>
+        </div>
+        <div class="side-text">
+          <p class="side-sub">Bergabunglah dengan</p>
+          <h2>Ronco Musical</h2>
+          <p class="side-desc">Temukan, simpan, dan nikmati album favoritmu dalam satu tempat.</p>
+        </div>
+        <div class="glass-card">
+          <div class="glass-item">
+            <span class="material-symbols-outlined">library_music</span>
+            <span>Jelajahi Album</span>
+          </div>
+          <div class="glass-item">
+            <span class="material-symbols-outlined">favorite</span>
+            <span>Simpan Favorit</span>
+          </div>
+          <div class="glass-item">
+            <span class="material-symbols-outlined">headphones</span>
+            <span>Nikmati Musik</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>
