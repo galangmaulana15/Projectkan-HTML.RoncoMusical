@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Daftar - Ronco Musical</title>
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon" href="../image/logo.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Ronco" />
+  <link rel="apple-touch-icon" href="../image/pwa-icon.svg" />
   <link rel="stylesheet" href="../css/register.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 </head>
@@ -72,15 +79,16 @@
           <div class="input-group">
             <label for="regPassword">Password</label>
             <div class="password-wrapper">
-              <input type="password" id="regPassword" placeholder="Min 8 karakter" required />
+              <input type="password" id="regPassword" placeholder="Minimal 8 karakter" required />
               <span class="material-symbols-outlined toggle-pw" id="togglePassword">visibility_off</span>
             </div>
             <div class="pw-strength" id="pwStrength"></div>
           </div>
 
-          <div class="input-group">
+          <div class="input-group" style="position:relative">
             <label for="regConfirmPassword">Konfirmasi Password</label>
             <input type="password" id="regConfirmPassword" placeholder="Ulangi password" required />
+            <span id="pwMatchIndicator" class="material-symbols-outlined" style="position:absolute;right:14px;top:38px;font-size:20px;transition:color 0.3s ease;color:rgba(255,255,255,0.15);pointer-events:none">cancel</span>
           </div>
 
           <div class="checkbox-group">

@@ -44,6 +44,11 @@ form.addEventListener("submit", async (e) => {
     }
     localStorage.setItem("loggedInUser", JSON.stringify(user));
 
+    const history = JSON.parse(localStorage.getItem("loginHistory")) || [];
+    history.unshift({ email: user.email, name: user.name, timestamp: new Date().toISOString(), userAgent: navigator.userAgent });
+    if (history.length > 20) history.length = 20;
+    localStorage.setItem("loginHistory", JSON.stringify(history));
+
     msg.textContent = "Login berhasil! Mengarahkan...";
     msg.className = "message success";
     if (window.showToast) showToast("Selamat datang, " + user.name.split(" ")[0] + "!", "success");

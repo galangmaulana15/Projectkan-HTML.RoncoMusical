@@ -4,119 +4,115 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#121212" />
-  <title>About — Ronco Musical</title>
-  <link rel="icon" href="../image/logo.png" />
-  <link rel="stylesheet" href="../css/base.css" />
-  <link rel="stylesheet" href="../css/about.css" />
+  <title>Profile — Ronco Musical</title>
+  <link rel="icon" href="/image/logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Ronco" />
+  <link rel="apple-touch-icon" href="/image/pwa-icon.svg" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/profile.css" />
+  <link rel="stylesheet" href="/css/about.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 </head>
 <body>
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="/index.html" class="nav-brand">
-        <span class="material-symbols-outlined">music_note</span>
-        <span>Ronco Musical</span>
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a href="/index.html" id="navHome">Beranda</a>
-        <a href="/html/album.html" id="navAlbum">Album</a>
-        <a href="/html/playlist.html" id="navPlaylist">Playlist <span id="playlistBadge" class="nav-badge">0</span></a>
-        <a href="/html/about.html" class="active" id="navAbout">About</a>
-      </div>
-      <div class="nav-auth">
-        <button id="langToggle" class="nav-lang-btn">
-          <span class="material-symbols-outlined">language</span>
-          <span id="langLabel">Indonesia</span>
-        </button>
-        <a href="/html/login.html" id="navLogin" class="nav-login-btn">Login</a>
-        <div id="navUser" class="nav-user hidden">
-          <div class="nav-avatar" id="userAvatar">U</div>
-          <span class="nav-greeting" id="userGreeting">Halo, User</span>
-          <button id="logoutBtn" class="nav-logout-btn">
-            <span class="material-symbols-outlined">logout</span>
-          </button>
-        </div>
-      </div>
-      <button class="nav-toggle" id="navToggle">
-        <span class="material-symbols-outlined">menu</span>
-      </button>
+  <nav class="navbar"><div class="nav-inner">
+    <a href="/index.html" class="nav-brand"><span class="material-symbols-outlined">music_note</span><span>Ronco Musical</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="/index.html" id="navHome">Beranda</a>
+      <a href="/html/album.html" id="navAlbum">Album</a>
+      <a href="/html/playlist.html" id="navPlaylist">Playlist <span id="playlistBadge" class="nav-badge">0</span></a>
+      <a href="/html/about.html" class="active" id="navAbout">Profile</a>
     </div>
-  </nav>
-
-
+    <div class="nav-auth">
+      <button id="installBtn" class="nav-lang-btn hidden"><span class="material-symbols-outlined">download</span><span>Install</span></button>
+      <button id="langToggle" class="nav-lang-btn"><span class="material-symbols-outlined">language</span><span id="langLabel">Indonesia</span></button>
+      <a href="/html/login.html" id="navLogin" class="nav-login-btn">Login</a>
+      <div id="navUser" class="nav-user hidden">
+        <div class="nav-avatar" id="userAvatar" style="background:linear-gradient(135deg,#06c1db,#0090b3);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">U</div>
+        <span class="nav-greeting" id="userGreeting">Halo, User</span>
+        <button id="logoutBtn" class="nav-logout-btn"><span class="material-symbols-outlined">logout</span></button>
+      </div>
+    </div>
+    <button class="nav-toggle" id="navToggle"><span class="material-symbols-outlined">menu</span></button>
+  </div></nav>
 
   <main>
-    <section class="about-hero">
-      <div class="about-hero-bg"></div>
-      <div class="about-hero-img-bg" id="aboutImgBg"></div>
-      <div class="about-hero-content">
-        <div class="profile-wrap">
-          <div class="profile-ring"></div>
-          <div class="profile-img">
-            <img src="../image/glng.jpg" alt="Galang Ponco Maulana" onerror="this.src='https://via.placeholder.com/200/1a0533/06c1db?text=GP'">
-          </div>
-        </div>
-        <div class="about-hero-text">
-          <h1>Galang Ponco Maulana</h1>
-          <p class="about-title">Web Developer &amp; Music Enthusiast</p>
-          <p class="about-desc" id="aboutDesc">Membuat Ronco Musical sebagai platform eksplorasi musik digital. Berbasis di Indonesia, berkarya untuk menghubungkan jiwa melalui nada.</p>
-          <div class="about-hero-actions">
-            <a href="https://github.com/galangmaulana15" target="_blank" class="about-btn" id="aboutBtnGit">GitHub</a>
-            <a href="https://www.instagram.com/gggggglllggg__/" target="_blank" class="about-btn secondary" id="aboutBtnIg">Instagram</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="profile-tabs" id="profileTabs">
+      <button class="tab-btn active" data-tab="profile" id="tabProfileBtn">Profil</button>
+      <button class="tab-btn" data-tab="about" id="tabAboutBtn">Tentang Developer</button>
+    </div>
 
-    <section class="about-cards">
-      <div class="about-card">
-        <div class="about-card-icon">
-          <span class="material-symbols-outlined">person</span>
+    <div class="tab-content active" id="tabProfile">
+      <section class="profile-hero" id="profileHero"></section>
+      <section class="profile-cards" id="profileCards"></section>
+    </div>
+
+    <div class="tab-content" id="tabAbout">
+      <section class="about-hero">
+        <div class="about-hero-bg"></div>
+        <div class="about-hero-img-bg"></div>
+        <div class="about-hero-content">
+          <div class="profile-wrap">
+            <div class="profile-ring"></div>
+            <div class="profile-img"><img src="/image/glng.jpg" alt="Galang" loading="lazy" onerror="this.src='https://via.placeholder.com/200/1a0533/06c1db?text=GP'"></div>
+          </div>
+          <div class="about-hero-text">
+            <h1>Galang Ponco Maulana</h1>
+            <p class="about-title">Web Developer &amp; Music Enthusiast</p>
+            <p class="about-desc">Membuat Ronco Musical sebagai platform eksplorasi musik digital. Berbasis di Indonesia, berkarya untuk menghubungkan jiwa melalui nada.</p>
+            <div class="about-hero-actions">
+              <a href="https://github.com/galangmaulana15" target="_blank" class="about-btn">GitHub</a>
+              <a href="https://www.instagram.com/gggggglllggg__/" target="_blank" class="about-btn secondary">Instagram</a>
+            </div>
+          </div>
         </div>
-        <h3 id="aboutCard1Title">Tentang Saya</h3>
-        <p id="aboutCard1Desc">Saya adalah seorang web developer yang memiliki ketertarikan besar pada musik dan teknologi. Ronco Musical lahir dari keinginan untuk menciptakan tempat di mana orang bisa menemukan dan mengapresiasi musik dengan cara yang baru.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-card-icon">
-          <span class="material-symbols-outlined">stars</span>
-        </div>
-        <h3 id="aboutCard2Title">Fitur Utama</h3>
-        <p id="aboutCard2Desc">Platform ini menyediakan berbagai fitur seperti eksplorasi album, playlist pribadi, pencarian musik, dan antarmuka yang responsif. Semua dirancang untuk memberikan pengalaman terbaik bagi pencinta musik.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-card-icon">
-          <span class="material-symbols-outlined">link</span>
-        </div>
-        <h3 id="aboutCard3Title">Kontak &amp; Sosial</h3>
-        <p id="aboutCard3Desc">Temukan saya di berbagai platform. Jangan ragu untuk terhubung, memberikan masukan, atau sekadar berbagi rekomendasi musik favoritmu.</p>
-        <div class="about-card-links">
-          <a href="mailto:galang@gmail.com">galang@gmail.com</a>
-          <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989" target="_blank">+62 821-7071-4989</a>
-        </div>
-      </div>
-    </section>
+      </section>
+      <section class="about-cards"></section>
+    </div>
   </main>
 
-  <footer class="footer-container">
-    <div class="footer-content">
-      <div class="footer-brand">
-        <span class="material-symbols-outlined">music_note</span>
-        <span>Ronco Musical</span>
+  <div class="modal-overlay hidden" id="avatarModal">
+    <div class="modal-content avatar-modal-content">
+      <button class="modal-close" id="avatarModalClose"><span class="material-symbols-outlined">close</span></button>
+      <h3 style="margin-bottom:20px;font-size:1.1rem;font-weight:700">Pilih Foto Profil</h3>
+      <div class="avatar-picker-grid" id="avatarGrid">
+        <button class="avatar-option" data-icon="🎵">🎵</button>
+        <button class="avatar-option" data-icon="🎸">🎸</button>
+        <button class="avatar-option" data-icon="🎹">🎹</button>
+        <button class="avatar-option" data-icon="🎤">🎤</button>
+        <button class="avatar-option" data-icon="🎧">🎧</button>
+        <button class="avatar-option" data-icon="🥁">🥁</button>
+        <button class="avatar-option" data-icon="🎻">🎻</button>
+        <button class="avatar-option" data-icon="🎷">🎷</button>
+        <button class="avatar-option" data-icon="🎺">🎺</button>
+        <button class="avatar-option" data-icon="🪕">🪕</button>
+        <button class="avatar-option" data-icon="🎼">🎼</button>
+        <button class="avatar-option" data-icon="🎶">🎶</button>
       </div>
-      <div class="social-icons">
-        <a href="https://www.instagram.com/gggggglllggg__/" target="_blank"><img src="../image/instagram.jpg" alt="Instagram"></a>
-        <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989&text&type=phone_number&app_absent=0" target="_blank"><img src="../image/wa.jpg" alt="WhatsApp"></a>
-        <a href="https://github.com/galangmaulana15" target="_blank"><img src="../image/github.jpg" alt="GitHub"></a>
-      </div>
-      <div class="footer-info">
-        <span id="footerCopyright">&copy; 2025 Ronco Musical</span>
-        <span id="footerMade">Made with <span class="heart">&hearts;</span> by Galang Ponco Maulana</span>
+      <div style="margin-top:16px;text-align:center;border-top:1px solid rgba(255,255,255,0.04);padding-top:16px">
+        <label class="upload-avatar-btn" id="uploadAvatarLabel">
+          <span class="material-symbols-outlined" style="font-size:18px">upload</span> Upload Foto
+          <input type="file" id="avatarFileInput" accept="image/*" hidden />
+        </label>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <script src="../js/toast.js"></script>
-  <script src="../js/logout.js"></script>
-  <script src="../js/language.js"></script>
+  <footer class="footer-container"><div class="footer-content">
+    <div class="footer-brand"><span class="material-symbols-outlined">music_note</span><span>Ronco Musical</span></div>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/gggggglllggg__/" target="_blank"><img src="/image/instagram.jpg" alt="Instagram" loading="lazy"></a>
+      <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989" target="_blank"><img src="/image/wa.jpg" alt="WhatsApp" loading="lazy"></a>
+      <a href="https://github.com/galangmaulana15" target="_blank"><img src="/image/github.jpg" alt="GitHub" loading="lazy"></a>
+    </div>
+    <div class="footer-info"><span>&copy; 2025 Ronco Musical</span><span>Made with <span class="heart">&hearts;</span> by Galang Ponco Maulana</span></div>
+  </div></footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/logout.js"></script>
+  <script src="/js/language.js"></script>
 </body>
 </html>

@@ -26,14 +26,27 @@
 .playlist-card:nth-child(8) { animation-delay: 0.16s; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .playlist-card:hover { border-color: rgba(255,0,157,0.12); transform: translateY(-8px) scale(1.02); box-shadow: 0 16px 50px rgba(0,0,0,0.5), 0 0 30px rgba(255,0,157,0.03); background: #202020; }
-.playlist-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; margin-bottom: 10px; transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-.playlist-card:hover img { transform: scale(1.08) rotate(-1deg); }
+.playlist-card .card-img-wrap { position: relative; width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+.playlist-card .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1); box-shadow: 0 4px 12px rgba(0,0,0,0.3); display: block; }
+.playlist-card:hover .card-img-wrap img { transform: scale(1.08) rotate(-1deg); }
+.playlist-card .card-play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; opacity: 0; transition: all 0.3s ease; border-radius: 12px; }
+.playlist-card:hover .card-play-overlay { opacity: 1; }
+.playlist-card .card-play-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(6,193,219,0.9); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; transform: scale(0.8) translateY(10px); box-shadow: 0 4px 20px rgba(6,193,219,0.3); }
+.playlist-card:hover .card-play-btn { transform: scale(1) translateY(0); }
+.playlist-card .card-play-btn:hover { background: #06c1db; transform: scale(1.1) translateY(0) !important; box-shadow: 0 6px 30px rgba(6,193,219,0.4); }
+.playlist-card .card-play-btn .material-symbols-outlined { font-size: 20px; margin-left: 1px; }
 .playlist-card h3 { font-size: 0.95rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
 .playlist-card .artist { font-size: 0.8rem; color: rgba(255,255,255,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px; }
 .playlist-card .remove-btn { display: none; position: absolute; top: 22px; right: 22px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,0,157,0.15); background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); color: #ff009d; cursor: pointer; align-items: center; justify-content: center; transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1); opacity: 0; transform: scale(0.8) rotate(-15deg); }
 .playlist-card:hover .remove-btn { display: flex; opacity: 1; transform: scale(1) rotate(0); }
 .playlist-card .remove-btn:hover { background: rgba(255,0,157,0.2); transform: scale(1.2) rotate(0) !important; box-shadow: 0 4px 20px rgba(255,0,157,0.25); }
 .playlist-card .remove-btn .material-symbols-outlined { font-size: 18px; }
+.playlist-card .drag-handle { position: absolute; top: 22px; left: 22px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.15); cursor: grab; transition: color 0.25s; border-radius: 50%; }
+.playlist-card .drag-handle:hover { color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04); }
+.playlist-card .drag-handle .material-symbols-outlined { font-size: 18px; }
+.playlist-card.dragging { opacity: 0.4; transform: scale(0.95); }
+.playlist-card.drag-over { border-color: #06c1db; box-shadow: 0 0 0 2px rgba(6,193,219,0.2), 0 0 20px rgba(6,193,219,0.1); }
+.playlist-card.drag-over::before { background: linear-gradient(135deg,rgba(6,193,219,0.3),transparent,rgba(6,193,219,0.3)) !important; }
 
 .empty-state { text-align: center; padding: 80px 24px; animation: fadeUp 0.6s ease; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }

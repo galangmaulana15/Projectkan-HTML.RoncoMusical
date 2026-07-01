@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#121212" />
   <title>Album — Ronco Musical</title>
   <link rel="icon" href="../image/logo.png" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Ronco" />
+  <link rel="apple-touch-icon" href="../image/pwa-icon.svg" />
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
@@ -24,6 +29,7 @@
         <a href="/html/about.html" id="navAbout">About</a>
       </div>
       <div class="nav-auth">
+        <button id="installBtn" class="nav-lang-btn hidden"><span class="material-symbols-outlined">download</span><span>Install</span></button>
         <button id="langToggle" class="nav-lang-btn">
           <span class="material-symbols-outlined">language</span>
           <span id="langLabel">Indonesia</span>
@@ -52,7 +58,7 @@
         <p id="albumSub">Temukan album favorit dari berbagai genre dan artis</p>
         <div class="search-wrapper">
           <span class="material-symbols-outlined search-icon">search</span>
-          <input type="text" id="searchInput" placeholder="Cari album atau artis..." />
+          <input type="text" id="searchInput" placeholder="Cari album atau artis..." onkeydown="if(event.key==='Enter')event.preventDefault()" />
         </div>
         <div class="sort-bar">
           <select id="sortSelect" class="sort-select">
@@ -85,9 +91,9 @@
         <span>Ronco Musical</span>
       </div>
       <div class="social-icons">
-        <a href="https://www.instagram.com/gggggglllggg__/" target="_blank"><img src="../image/instagram.jpg" alt="Instagram"></a>
-        <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989&text&type=phone_number&app_absent=0" target="_blank"><img src="../image/wa.jpg" alt="WhatsApp"></a>
-        <a href="https://github.com/galangmaulana15" target="_blank"><img src="../image/github.jpg" alt="GitHub"></a>
+        <a href="https://www.instagram.com/gggggglllggg__/" target="_blank"><img src="../image/instagram.jpg" alt="Instagram" loading="lazy"></a>
+        <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989&text&type=phone_number&app_absent=0" target="_blank"><img src="../image/wa.jpg" alt="WhatsApp" loading="lazy"></a>
+        <a href="https://github.com/galangmaulana15" target="_blank"><img src="../image/github.jpg" alt="GitHub" loading="lazy"></a>
       </div>
       <div class="footer-info">
         <span id="footerCopyright">&copy; 2025 Ronco Musical</span>

@@ -9,7 +9,8 @@ const FALLBACK_ALBUMS = [
   { id: 8, title: "After Hours", artist: "The Weeknd", image: "https://i.scdn.co/image/ab67616d0000b2738b0c1d2e3f4a5b6c7d8e9f0", embed: "" },
 ];
 
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
+  function init() {
   const container = document.querySelector('#tempat-musik');
   const loading = document.getElementById('loading');
   const searchInput = document.getElementById('searchInput');
@@ -25,6 +26,16 @@ document.addEventListener('DOMContentLoaded', function () {
     return (window.getLikedAlbums || function(){return []})().some(a => String(a.id) === String(albumId));
   }
 
+  function getDismissed() {
+    try { return JSON.parse(localStorage.getItem('dismissedAlbums')) || []; } catch { return []; }
+  }
+  function saveDismissed(list) {
+    localStorage.setItem('dismissedAlbums', JSON.stringify(list));
+  }
+  function isDismissed(albumId) {
+    return getDismissed().some(id => String(id) === String(albumId));
+  }
+
   function showSkeleton() {
     if (!container || !loading) return;
     loading.style.display = 'none';
@@ -33,9 +44,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function renderAlbums(albums) {
     if (!container) return;
+    const dismissedIds = getDismissed();
+    albums = albums.filter(a => !dismissedIds.includes(String(a.id)));
     container.innerHTML = '';
     if (albums.length === 0) {
-      container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:rgba(255,255,255,0.3)"><span class="material-symbols-outlined" style="font-size:48px;margin-bottom:16px;color:rgba(255,255,255,0.08)">search_off</span><p id="noResultText">Tidak ditemukan album yang cocok</p></div>';
+      const hasDismissed = dismissedIds.length > 0;
+      container.innerHTML = hasDismissed
+        ? '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:rgba(255,255,255,0.3)"><span class="material-symbols-outlined" style="font-size:48px;margin-bottom:16px;color:rgba(255,255,255,0.08)">visibility_off</span><p style="margin-bottom:16px">Semua album disembunyikan</p><button class="cta-btn" id="resetDismissBtn" style="padding:10px 24px;font-size:13px">Tampilkan Semua</button></div>'
+        : '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:rgba(255,255,255,0.3)"><span class="material-symbols-outlined" style="font-size:48px;margin-bottom:16px;color:rgba(255,255,255,0.08)">search_off</span><p id="noResultText">Tidak ditemukan album yang cocok</p></div>';
+      document.getElementById('resetDismissBtn')?.addEventListener('click', () => {
+        localStorage.removeItem('dismissedAlbums');
+        refresh();
+        if (window.showToast) window.showToast('Semua album dikembalikan', 'success');
+      });
       return;
     }
     albums.forEach((album, idx) => {
@@ -45,19 +66,111 @@ document.addEventListener('DOMContentLoaded', function () {
       card.dataset.embed = album.embed || '';
       card.dataset.id = album.id;
       const liked = isLiked(album.id);
+      const genreBadge = album.genre ? '<span class="genre-badge">' + album.genre + '</span>' : '';
+      const safeTitle = (album.title || '').replace(/"/g, '&quot;');
+      const safeArtist = (album.artist || '').replace(/"/g, '&quot;');
       card.innerHTML = `
-        <img src="${album.image || album.cover_img || 'https://via.placeholder.com/200/1a1a2e/06c1db?text=Album'}" alt="${album.title || 'Album'}" loading="lazy" onerror="this.src='https://via.placeholder.com/200/1a1a2e/06c1db?text=Album'">
+        <div class="card-img-wrap">
+          <button class="dismiss-btn" data-id="${album.id}"><span class="material-symbols-outlined">close</span></button>
+          <img src="${album.image || album.cover_img || 'https://via.placeholder.com/200/1a1a2e/06c1db?text=Album'}" alt="${album.title || 'Album'}" loading="lazy" onerror="this.src='https://via.placeholder.com/200/1a1a2e/06c1db?text=Album'">
+          <div class="card-play-overlay">
+            <button class="card-play-btn play-album-btn" data-id="${album.id}" data-title="${safeTitle}" data-artist="${safeArtist}" data-image="${album.image || album.cover_img || ''}" data-embed="${album.embed || ''}">
+              <span class="material-symbols-outlined">play_arrow</span>
+            </button>
+            <button class="card-queue-btn" data-id="${album.id}" data-title="${safeTitle}" data-artist="${safeArtist}" data-image="${album.image || album.cover_img || ''}" data-embed="${album.embed || ''}">
+              <span class="material-symbols-outlined">queue_music</span>
+            </button>
+          </div>
+        </div>
         <h3>${album.title || 'Unknown'}</h3>
         <p class="artist">${album.artist || 'Unknown Artist'}</p>
+        ${genreBadge}
         <button class="like-btn ${liked ? 'liked' : ''}" data-id="${album.id}" data-title="${album.title || ''}" data-artist="${album.artist || ''}" data-img="${album.image || album.cover_img || ''}" data-embed="${album.embed || ''}">
           <span class="material-symbols-outlined">${liked ? 'favorite' : 'favorite_border'}</span>
         </button>
       `;
       card.addEventListener('click', function (e) {
-        if (e.target.closest('.like-btn')) return;
+        if (e.target.closest('.like-btn') || e.target.closest('.dismiss-btn') || e.target.closest('.card-play-btn') || e.target.closest('.card-queue-btn')) return;
         openModal(album);
       });
       container.appendChild(card);
+    });
+    document.querySelectorAll('.play-album-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!localStorage.getItem('loggedInUser')) {
+          if (window.showToast) window.showToast('Silakan login untuk memutar musik', 'warning');
+          return;
+        }
+        const album = {
+          id: this.dataset.id,
+          title: this.dataset.title,
+          artist: this.dataset.artist,
+          image: this.dataset.image,
+          embed: this.dataset.embed
+        };
+        if (window.player) {
+          window.player.play(album);
+          if (window.showToast) window.showToast('Memutar ' + album.title, 'success');
+        }
+      });
+    });
+    document.querySelectorAll('.card-queue-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!localStorage.getItem('loggedInUser')) {
+          if (window.showToast) window.showToast('Silakan login untuk memutar musik', 'warning');
+          return;
+        }
+        const album = {
+          id: this.dataset.id,
+          title: this.dataset.title,
+          artist: this.dataset.artist,
+          image: this.dataset.image,
+          embed: this.dataset.embed
+        };
+        if (window.player) {
+          if (window.player.queue.findIndex(a => String(a.id) === String(album.id)) >= 0) {
+            if (window.showToast) window.showToast('Album sudah di queue', 'warning');
+            return;
+          }
+          window.player.addToQueue(album);
+        }
+      });
+    });
+    document.querySelectorAll('.like-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const albumId = this.dataset.id;
+        const likedAlbums = (window.getLikedAlbums || function(){return []})();
+        const idx = likedAlbums.findIndex(a => String(a.id) === String(albumId));
+        if (idx !== -1) {
+          likedAlbums.splice(idx, 1);
+          this.classList.remove('liked');
+          this.querySelector('.material-symbols-outlined').textContent = 'favorite_border';
+          if (window.showToast) window.showToast(this.dataset.title + ' dihapus dari favorit', 'warning');
+        } else {
+          likedAlbums.push({ id: albumId, title: this.dataset.title, artist: this.dataset.artist, cover_img: this.dataset.img });
+          this.classList.add('liked');
+          this.querySelector('.material-symbols-outlined').textContent = 'favorite';
+          if (window.showToast) window.showToast(this.dataset.title + ' ditambahkan ke favorit!', 'like');
+        }
+        if (window.saveLikedAlbums) window.saveLikedAlbums(likedAlbums);
+        if (window.updatePlaylistBadge) window.updatePlaylistBadge();
+      });
+    });
+    document.querySelectorAll('.dismiss-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const id = this.dataset.id;
+        const list = getDismissed();
+        if (!list.includes(String(id))) list.push(String(id));
+        saveDismissed(list);
+        const card = this.closest('.album-card');
+        if (card) card.classList.add('dismissing');
+        setTimeout(() => refresh(), 300);
+        if (window.showToast) window.showToast('Album disembunyikan', 'info');
+      });
     });
   }
 
@@ -70,7 +183,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <h2>${album.title || 'Unknown'}</h2>
         <p class="modal-artist">${album.artist || 'Unknown Artist'}</p>
       </div>
-      ${album.embed ? '<div class="modal-embed"><iframe src="' + album.embed + '" allow="autoplay *; encrypted-media *;" allowfullscreen loading="lazy"></iframe></div>' : ''}
+      ${album.embed ? '<div class="modal-embed"><a href="' + album.embed + '" target="_blank" rel="noopener" class="modal-play-btn"><span class="material-symbols-outlined">open_in_new</span> Putar di Apple Music</a></div>' : ''}
       <div class="modal-actions">
         <button class="modal-like-btn ${liked ? 'liked' : ''}" id="modalLikeBtn"><span class="material-symbols-outlined" style="font-size:18px">${liked ? 'favorite' : 'favorite_border'}</span> ${liked ? 'Disukai' : 'Sukai'}</button>
         <button class="modal-share-btn" id="modalShareBtn"><span class="material-symbols-outlined" style="font-size:18px">share</span> Bagikan</button>
@@ -87,12 +200,12 @@ document.addEventListener('DOMContentLoaded', function () {
           likedAlbums.splice(idx, 1);
           likeBtn.classList.remove('liked');
           likeBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px">favorite_border</span> Sukai';
-          if (window.showToast) showToast(album.title + ' dihapus dari favorit', 'warning');
+          if (window.showToast) window.showToast(album.title + ' dihapus dari favorit', 'warning');
         } else {
           likedAlbums.push({ id: album.id, title: album.title, artist: album.artist, cover_img: album.image || album.cover_img || '' });
           likeBtn.classList.add('liked');
           likeBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px">favorite</span> Disukai';
-          if (window.showToast) showToast(album.title + ' ditambahkan ke favorit!', 'like');
+          if (window.showToast) window.showToast(album.title + ' ditambahkan ke favorit!', 'like');
         }
         if (window.saveLikedAlbums) window.saveLikedAlbums(likedAlbums);
         if (window.updatePlaylistBadge) window.updatePlaylistBadge();
@@ -145,14 +258,27 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function fetchAlbums() {
-    showSkeleton();
+    // Tampilkan fallback langsung — user liat grid dalam 0 detik
+    allAlbums = FALLBACK_ALBUMS;
+    refresh();
+
+    // Cek cache dulu
+    const cached = JSON.parse(localStorage.getItem('albumsCache'));
+    if (cached && Date.now() - cached.timestamp < 1800000) {
+      allAlbums = cached.data;
+      refresh();
+      return;
+    }
+
+    // Fetch API di background — kalo respon, update grid
     fetch('https://rol-music.vercel.app/api/albums')
       .then(res => { if (!res.ok) throw new Error(); return res.json(); })
       .then(data => {
         allAlbums = Array.isArray(data) ? data : (data.albums || []);
+        localStorage.setItem('albumsCache', JSON.stringify({data: allAlbums, timestamp: Date.now()}));
         refresh();
       })
-      .catch(() => { allAlbums = FALLBACK_ALBUMS; refresh(); });
+      .catch(() => { /* keep fallback */ });
   }
 
   if (searchInput) {
@@ -172,4 +298,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   fetchAlbums();
   if (window.updatePlaylistBadge) window.updatePlaylistBadge();
-});
+  }
+
+  window.pageInit = window.pageInit || {};
+  window.pageInit['/html/album.html'] = init;
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

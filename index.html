@@ -6,7 +6,17 @@
   <meta name="theme-color" content="#121212" />
   <title>Ronco Musical</title>
   <link rel="icon" href="/image/logo.png">
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Ronco" />
+  <link rel="apple-touch-icon" href="/image/pwa-icon.svg" />
   <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/playlist.css" />
+  <link rel="stylesheet" href="/css/profile.css" />
+  <link rel="stylesheet" href="/css/about.css" />
+  <link rel="stylesheet" href="/css/player.css" />
   <link rel="stylesheet" href="/css/index.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 </head>
@@ -24,6 +34,7 @@
         <a href="/html/about.html" id="navAbout">About</a>
       </div>
       <div class="nav-auth">
+        <button id="installBtn" class="nav-lang-btn hidden"><span class="material-symbols-outlined">download</span><span>Install</span></button>
         <button id="langToggle" class="nav-lang-btn">
           <span class="material-symbols-outlined">language</span>
           <span id="langLabel">Indonesia</span>
@@ -43,7 +54,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="app">
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="hero-image-layer"></div>
@@ -69,15 +80,13 @@
         <h2 id="featuredTitle">Album Pilihan</h2>
         <p id="featuredSub">Rekomendasi album buat kamu</p>
       </div>
-      <div class="album-scroll" id="albumScroll">
-        <div class="album-scroll-inner" id="albumScrollInner"></div>
-      </div>
+      <div class="album-grid-home" id="albumGridHome"></div>
     </section>
 
     <section class="fitur">
       <div class="section-header">
         <h2 class="looping" id="pilihRonco">Kenapa Pilih Ronco Musical?</h2>
-        <p id="fiturSub">Klik kartu untuk lihat detailnya, klik lagi untuk tutup</p>
+        <p id="fiturSub">Klik kartu untuk melihat detailnya, klik lagi untuk menutup</p>
       </div>
       <div class="fitur-list">
         <div class="fitur-card" id="albumCard">
@@ -104,7 +113,7 @@
             <span class="material-symbols-outlined">music_note</span>
           </div>
           <h3 id="manfaat">Manfaat Musik</h3>
-          <p id="ayoo">Klik untuk lihat manfaatnya</p>
+          <p id="ayoo">Klik untuk melihat manfaatnya</p>
           <div id="gratisContent" class="fitur-content"></div>
         </div>
       </div>
@@ -144,13 +153,67 @@
           <span class="material-symbols-outlined">favorite</span>
         </div>
         <div class="library-info">
-          <h3 id="album-disukai">Album Disukai</h3>
+          <h3 id="album-disukai">Album Favorit</h3>
           <p id="lihat-semua-album">Lihat semua album favoritmu</p>
         </div>
         <span class="material-symbols-outlined library-arrow">chevron_right</span>
       </a>
     </section>
   </main>
+
+  <div id="miniPlayer" class="mini-player hidden">
+    <div class="mini-player-bar" id="miniPlayerBar">
+      <div class="mini-player-left">
+        <img class="mini-player-cover" id="miniCover" src="" alt="">
+        <div class="mini-player-info">
+          <span class="mini-player-title" id="miniTitle">Title</span>
+          <span class="mini-player-artist" id="miniArtist">Artist</span>
+        </div>
+      </div>
+      <div class="mini-player-center">
+        <button id="miniPrev"><span class="material-symbols-outlined">skip_previous</span></button>
+        <button id="miniPlayBtn"><span class="material-symbols-outlined" id="miniPlayIcon">play_arrow</span></button>
+        <button id="miniNext"><span class="material-symbols-outlined">skip_next</span></button>
+      </div>
+      <div class="mini-player-right">
+        <span class="mini-player-time" id="miniTime">0:00</span>
+        <div class="mini-progress-wrap"><div class="mini-progress-bar" id="miniProgress"></div></div>
+        <button id="miniQueueBtn"><span class="material-symbols-outlined">queue_music</span><span id="miniQueueBadge" class="mini-badge hidden">0</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mini-player-expand" id="miniExpand">
+    <div class="mini-expand-header">
+      <span id="miniNowPlaying">Now Playing</span>
+      <button id="miniExpandClose"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="now-playing-card" id="nowPlayingCard">
+      <div class="now-playing-cover-wrap">
+        <img class="now-playing-cover" id="npCover" src="" alt="">
+        <div class="now-playing-cover-glow"></div>
+      </div>
+      <div class="now-playing-info">
+        <h2 id="npTitle">Title</h2>
+        <p id="npArtist">Artist</p>
+      </div>
+      <div class="now-playing-controls">
+        <button id="npPrev"><span class="material-symbols-outlined">skip_previous</span></button>
+        <button id="npPlayBtn" class="np-play-btn"><span class="material-symbols-outlined" id="npPlayIcon">play_arrow</span></button>
+        <button id="npNext"><span class="material-symbols-outlined">skip_next</span></button>
+      </div>
+      <a id="npEmbedLink" class="np-embed-link" href="#" target="_blank" rel="noopener">
+        <span class="material-symbols-outlined">open_in_new</span> <span id="npEmbedLabel">Buka di Apple Music</span>
+      </a>
+      <div class="np-embed-frame" id="npEmbedWrap">
+        <iframe id="miniEmbed" allow="autoplay *; encrypted-media *; fullscreen" sandbox="allow-scripts allow-forms"></iframe>
+      </div>
+      <p class="np-embed-hint" id="npEmbedHint">Klik ▶ di Apple Music untuk mulai mendengarkan</p>
+    </div>
+    <div class="mini-expand-queue">
+      <h4 id="miniQueueTitle">Queue</h4>
+      <div id="miniQueueList"></div>
+    </div>
+  </div>
 
   <footer class="footer-container">
     <div class="footer-content">
@@ -159,9 +222,9 @@
         <span>Ronco Musical</span>
       </div>
       <div class="social-icons">
-        <a href="https://www.instagram.com/gggggglllggg__/" target="_blank"><img src="../image/instagram.jpg" alt="Instagram"></a>
-        <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989&text&type=phone_number&app_absent=0" target="_blank"><img src="/image/wa.jpg" alt="WhatsApp"></a>
-        <a href="https://github.com/galangmaulana15" target="_blank"><img src="../image/github.jpg" alt="GitHub"></a>
+        <a href="https://www.instagram.com/gggggglllggg__/" target="_blank"><img src="../image/instagram.jpg" alt="Instagram" loading="lazy"></a>
+        <a href="https://api.whatsapp.com/send/?phone=%2B6282170714989&text&type=phone_number&app_absent=0" target="_blank"><img src="/image/wa.jpg" alt="WhatsApp" loading="lazy"></a>
+        <a href="https://github.com/galangmaulana15" target="_blank"><img src="../image/github.jpg" alt="GitHub" loading="lazy"></a>
       </div>
       <div class="footer-info">
         <span id="footerCopyright">&copy; 2025 Ronco Musical</span>
@@ -172,6 +235,8 @@
 
   <script src="/js/toast.js"></script>
   <script src="/js/index.js"></script>
+  <script src="/js/player.js"></script>
+  <script src="/js/router.js"></script>
   <script src="/js/logout.js"></script>
   <script src="/js/language.js"></script>
 </body>

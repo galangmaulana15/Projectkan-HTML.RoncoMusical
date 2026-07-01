@@ -1,0 +1,59 @@
+<div class="profile-tabs" id="profileTabs">
+  <button class="tab-btn active" data-tab="profile" id="tabProfileBtn">Profil</button>
+  <button class="tab-btn" data-tab="about" id="tabAboutBtn">Tentang Developer</button>
+</div>
+
+<div class="tab-content active" id="tabProfile">
+  <section class="profile-hero" id="profileHero"></section>
+  <section class="profile-cards" id="profileCards"></section>
+</div>
+
+<div class="tab-content" id="tabAbout">
+  <section class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-img-bg"></div>
+    <div class="about-hero-content">
+      <div class="profile-wrap">
+        <div class="profile-ring"></div>
+        <div class="profile-img"><img src="/image/glng.jpg" alt="Galang" loading="lazy" onerror="this.src='https://via.placeholder.com/200/1a0533/06c1db?text=GP'"></div>
+      </div>
+      <div class="about-hero-text">
+        <h1>Galang Ponco Maulana</h1>
+        <p class="about-title">Web Developer &amp; Music Enthusiast</p>
+        <p class="about-desc">Membuat Ronco Musical sebagai platform eksplorasi musik digital. Berbasis di Indonesia, berkarya untuk menghubungkan jiwa melalui nada.</p>
+        <div class="about-hero-actions">
+          <a href="https://github.com/galangmaulana15" target="_blank" class="about-btn">GitHub</a>
+          <a href="https://www.instagram.com/gggggglllggg__/" target="_blank" class="about-btn secondary">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="about-cards"></section>
+</div>
+
+<div class="modal-overlay hidden" id="avatarModal">
+  <div class="modal-content avatar-modal-content">
+    <button class="modal-close" id="avatarModalClose"><span class="material-symbols-outlined">close</span></button>
+    <h3 style="margin-bottom:20px;font-size:1.1rem;font-weight:700">Pilih Foto Profil</h3>
+    <div class="avatar-picker-grid" id="avatarGrid">
+      <button class="avatar-option" data-icon="🎵">🎵</button>
+      <button class="avatar-option" data-icon="🎸">🎸</button>
+      <button class="avatar-option" data-icon="🎹">🎹</button>
+      <button class="avatar-option" data-icon="🎤">🎤</button>
+      <button class="avatar-option" data-icon="🎧">🎧</button>
+      <button class="avatar-option" data-icon="🥁">🥁</button>
+      <button class="avatar-option" data-icon="🎻">🎻</button>
+      <button class="avatar-option" data-icon="🎷">🎷</button>
+      <button class="avatar-option" data-icon="🎺">🎺</button>
+      <button class="avatar-option" data-icon="🪕">🪕</button>
+      <button class="avatar-option" data-icon="🎼">🎼</button>
+      <button class="avatar-option" data-icon="🎶">🎶</button>
+    </div>
+    <div style="margin-top:16px;text-align:center;border-top:1px solid rgba(255,255,255,0.04);padding-top:16px">
+      <label class="upload-avatar-btn" id="uploadAvatarLabel">
+        <span class="material-symbols-outlined" style="font-size:18px">upload</span> Upload Foto
+        <input type="file" id="avatarFileInput" accept="image/*" hidden />
+      </label>
+    </div>
+  </div>
+</div>

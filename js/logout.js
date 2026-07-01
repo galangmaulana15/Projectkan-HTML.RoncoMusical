@@ -24,6 +24,27 @@ document.addEventListener("DOMContentLoaded", () => {
     if (navUser) navUser.classList.add("hidden");
   }
 
+  window.updateNavbarAvatar = function () {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    const avatar = document.getElementById('userAvatar');
+    if (!loggedInUser || !avatar) return;
+    try {
+      const user = JSON.parse(loggedInUser);
+      if (user.avatar && user.avatar.startsWith('data:')) {
+        avatar.style.background = 'none';
+        avatar.innerHTML = '<img src="' + user.avatar + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover">';
+      } else if (user.avatar && user.avatar.startsWith('icon:')) {
+        avatar.style.background = 'linear-gradient(135deg,#06c1db,#0090b3)';
+        avatar.textContent = user.avatar.replace('icon:', '');
+        avatar.style.fontSize = '16px';
+      } else {
+        avatar.style.background = 'linear-gradient(135deg,#06c1db,#0090b3)';
+        avatar.innerHTML = user.name ? user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2) : 'U';
+      }
+    } catch {}
+  };
+  window.updateNavbarAvatar();
+
   const navToggle = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
   if (navToggle && navLinks) {
@@ -35,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
-      showConfirmModal("Apakah yakin ingin keluar?", () => {
+      showConfirmModal("Apakah Anda yakin ingin keluar?", () => {
         localStorage.removeItem("loggedInUser");
         window.location.href = "/index.html";
       });

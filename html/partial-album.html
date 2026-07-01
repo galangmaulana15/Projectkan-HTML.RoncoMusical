@@ -1,0 +1,31 @@
+<section class="page-hero album-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-content">
+    <h1 id="albumTitle">Jelajahi Album</h1>
+    <p id="albumSub">Temukan album favorit dari berbagai genre dan artis</p>
+    <div class="search-wrapper">
+      <span class="material-symbols-outlined search-icon">search</span>
+      <input type="text" id="searchInput" placeholder="Cari album atau artis..." onkeydown="if(event.key==='Enter')event.preventDefault()" />
+    </div>
+    <div class="sort-bar">
+      <select id="sortSelect" class="sort-select">
+        <option value="default">Urutkan</option>
+        <option value="title">A-Z</option>
+        <option value="title-desc">Z-A</option>
+        <option value="artist">Artis A-Z</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="album-list">
+  <div id="tempat-musik" class="album-grid"></div>
+  <div class="loading" id="loading"><span id="loadingText">Memuat data album...</span></div>
+</section>
+
+<div id="albumModal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose"><span class="material-symbols-outlined">close</span></button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>

@@ -32,8 +32,25 @@
 .album-card:nth-child(10) { animation-delay: 0.2s; }
 @keyframes cardFade { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .album-card:hover { border-color: rgba(6,193,219,0.12); transform: translateY(-10px) scale(1.02); box-shadow: 0 16px 50px rgba(0,0,0,0.5), 0 0 30px rgba(6,193,219,0.03); background: #202020; }
-.album-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; margin-bottom: 10px; transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-.album-card:hover img { transform: scale(1.08) rotate(-1deg); }
+.album-card .card-img-wrap { position: relative; width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+.album-card .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1); display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+.album-card:hover .card-img-wrap img { transform: scale(1.08) rotate(-1deg); }
+.album-card .card-play-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: all 0.3s ease; border-radius: 12px; }
+.album-card:hover .card-play-overlay { opacity: 1; }
+.album-card .card-play-btn, .album-card .card-queue-btn { width: 44px; height: 44px; border-radius: 50%; border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; transform: scale(0.8) translateY(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.album-card:hover .card-play-btn, .album-card:hover .card-queue-btn { transform: scale(1) translateY(0); }
+.album-card .card-play-btn { background: rgba(6,193,219,0.9); }
+.album-card .card-play-btn:hover { background: #06c1db; transform: scale(1.1) translateY(0) !important; box-shadow: 0 6px 30px rgba(6,193,219,0.4); }
+.album-card .card-queue-btn { background: rgba(255,255,255,0.12); width: 36px; height: 36px; }
+.album-card .card-queue-btn:hover { background: rgba(6,193,219,0.3); color: #06c1db; transform: scale(1.1) translateY(0) !important; }
+.album-card .card-play-btn .material-symbols-outlined { font-size: 22px; margin-left: 1px; }
+.album-card .card-queue-btn .material-symbols-outlined { font-size: 18px; }
+.album-card .dismiss-btn { position: absolute; top: 6px; right: 6px; z-index: 5; width: 26px; height: 26px; border-radius: 50%; border: none; background: rgba(0,0,0,0.45); color: rgba(255,255,255,0.25); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: all 0.3s ease; }
+.album-card:hover .dismiss-btn { opacity: 1; }
+.album-card .dismiss-btn:hover { background: rgba(255,0,0,0.2); color: #ff4444; transform: scale(1.15); }
+.album-card .dismiss-btn .material-symbols-outlined { font-size: 14px; }
+.album-card.dismissing { animation: cardDismiss 0.3s ease forwards; pointer-events: none; }
+@keyframes cardDismiss { to { opacity: 0; transform: scale(0.9) translateX(30px); } }
 .album-card h3 { font-size: 0.95rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
 .album-card .artist { font-size: 0.8rem; color: rgba(255,255,255,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px; }
 .album-card .album-year { font-size: 0.7rem; color: rgba(255,255,255,0.2); }
@@ -52,6 +69,7 @@
 .skeleton-card .sk-img { width: 100%; aspect-ratio: 1; border-radius: 12px; background: linear-gradient(90deg,#1a1a1a 25%,#252525 50%,#1a1a1a 75%); background-size: 200% 100%; animation: skShimmer 1.5s ease-in-out infinite; }
 .skeleton-card .sk-line { height: 14px; margin-top: 10px; border-radius: 4px; background: linear-gradient(90deg,#1a1a1a 25%,#252525 50%,#1a1a1a 75%); background-size: 200% 100%; animation: skShimmer 1.5s ease-in-out infinite; }
 .skeleton-card .sk-line:last-child { width: 60%; }
+.genre-badge { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 10px; font-weight: 700; background: rgba(6,193,219,0.08); color: #06c1db; position: absolute; top: 12px; left: 12px; z-index: 2; }
 @keyframes skShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 .sort-bar { margin-top: 16px; display: flex; gap: 8px; justify-content: center; }
@@ -71,7 +89,9 @@
 .modal-img { width: 100%; aspect-ratio: 1; max-height: 300px; object-fit: cover; border-radius: 12px; }
 .modal-info h2 { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
 .modal-info .modal-artist { font-size: 1rem; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
-.modal-embed iframe { width: 100%; height: 160px; border-radius: 12px; border: none; }
+.modal-play-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; border-radius: 12px; background: rgba(6,193,219,0.08); border: 1px solid rgba(6,193,219,0.15); color: #06c1db; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; }
+.modal-play-btn:hover { background: rgba(6,193,219,0.15); border-color: rgba(6,193,219,0.3); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(6,193,219,0.1); }
+.modal-play-btn .material-symbols-outlined { font-size: 20px; }
 .modal-actions { display: flex; gap: 10px; }
 .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 6px; border: none; }
 .modal-like-btn { background: rgba(255,0,157,0.1); color: #ff009d; }

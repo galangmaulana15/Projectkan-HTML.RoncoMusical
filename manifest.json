@@ -1,0 +1,34 @@
+{
+  "name": "Ronco Musical",
+  "short_name": "Ronco",
+  "description": "Temukan, simpan, dan nikmati album favoritmu.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "orientation": "portrait-primary",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {
+      "src": "/image/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Cari Album",
+      "short_name": "Album",
+      "url": "/html/album.html",
+      "icons": [{ "src": "/image/pwa-icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Playlist Saya",
+      "short_name": "Playlist",
+      "url": "/html/playlist.html",
+      "icons": [{ "src": "/image/pwa-icon.svg", "sizes": "any" }]
+    }
+  ]
+}

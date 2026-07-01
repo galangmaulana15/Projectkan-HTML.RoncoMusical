@@ -65,6 +65,18 @@ async function hashPassword(password) {
   return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+confirmInput.addEventListener('input', () => {
+  const el = document.getElementById('pwMatchIndicator');
+  if (!el) return;
+  if (confirmInput.value.length > 0 && confirmInput.value === pwInput.value) {
+    el.textContent = 'check_circle'; el.style.color = '#2ecc71';
+  } else if (confirmInput.value.length > 0) {
+    el.textContent = 'cancel'; el.style.color = '#e74c3c';
+  } else {
+    el.textContent = 'cancel'; el.style.color = 'rgba(255,255,255,0.15)';
+  }
+});
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
